@@ -1,0 +1,311 @@
+/* Minimalist Design System */
+:root {
+    --bs-primary: #000000;
+    /* Jet Black */
+    --bs-secondary: #ffffff;
+    /* Pure White */
+    --bs-danger: #b00020;
+    /* Refined, deeper red for luxury */
+    --bs-body-bg: #ffffff;
+    --bs-body-color: #2c2c2c;
+    /* Softer than pure black for text */
+
+    --font-heading: 'Montserrat', sans-serif;
+    /* Modern, Geometric */
+    --font-body: 'Inter', sans-serif;
+    /* Clean, readable */
+
+    --spacing-section: 120px;
+}
+
+body {
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--bs-body-color);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar-brand {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: #000;
+}
+
+/* Navbar - Minimalist & Transparent Logic */
+.navbar {
+    padding: 1.5rem 0;
+    transition: all 0.4s ease;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.navbar-brand span {
+    color: var(--bs-danger);
+    font-weight: 300;
+}
+
+.nav-link {
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #000 !important;
+    margin-left: 2rem;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+/* Transparent Overlay State */
+.navbar-transparent {
+    background-color: transparent !important;
+    box-shadow: none;
+    padding: 2rem 0;
+}
+
+.navbar-transparent .nav-link {
+    color: #fff !important;
+    opacity: 0.9;
+}
+
+.navbar-transparent .navbar-brand {
+    color: #fff;
+}
+
+.navbar-transparent .navbar-brand span {
+    color: #fff;
+    /* White accent on dark background for cleanliness */
+}
+
+.navbar-transparent .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* Scrolled White State */
+.navbar-scrolled {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+    /* Very subtle line instead of shadow */
+    padding: 1rem 0;
+}
+
+/* Hover Effect */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--bs-danger);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Hero Section */
+.hero-section {
+    height: 90vh;
+    /* Taller */
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    /* Cleaner overlay */
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1950&q=80') center/cover;
+}
+
+.hero-section h1 {
+    font-weight: 300;
+    /* Thin luxury feel */
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    font-size: 3.5rem;
+}
+
+.hero-section p {
+    font-weight: 300;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+}
+
+/* Buttons - Minimalist */
+.btn {
+    border-radius: 0;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    padding: 1rem 2.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #000;
+    border: 1px solid #000;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: #000;
+}
+
+.btn-outline-light {
+    border: 1px solid #fff;
+    color: #fff;
+}
+
+.btn-outline-light:hover {
+    background-color: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+.btn-outline-dark {
+    border: 1px solid #000;
+    color: #000;
+}
+
+.btn-outline-dark:hover,
+.btn-outline-dark.active {
+    background-color: #000;
+    color: #fff;
+}
+
+/* Product Cards - Minimalist */
+.product-card {
+    border: none;
+    background: transparent;
+    box-shadow: none !important;
+    /* No shadow */
+}
+
+.product-img-wrapper {
+    height: 350px;
+    /* Taller images */
+    overflow: hidden;
+    position: relative;
+    background-color: #f4f4f4;
+    /* Subtle bg placeholder */
+    margin-bottom: 1.5rem;
+}
+
+.product-img-top {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-img-top {
+    transform: scale(1.03);
+    /* Subtle zoom */
+}
+
+.card-body {
+    padding: 0;
+    text-align: center;
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+.badge {
+    font-weight: 400;
+    letter-spacing: 1px;
+    background-color: #f0f0f0 !important;
+    color: #666 !important;
+    text-transform: uppercase;
+    font-size: 0.6rem;
+    padding: 0.5em 1em;
+}
+
+.price-tag {
+    font-family: var(--font-body);
+    color: var(--bs-body-color);
+    font-weight: 400;
+    font-size: 0.95rem;
+    margin-top: 0.2rem;
+}
+
+/* Sections */
+section {
+    padding: var(--spacing-section) 0;
+}
+
+/* Footer - High Contrast */
+footer {
+    background-color: #000;
+    /* Deep black */
+    color: #fff;
+    /* White text */
+    border-top: none;
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+}
+
+footer h4 {
+    color: #fff;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+footer p {
+    color: #a0a0a0;
+    /* Slightly dim for hierarchy */
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: #a0a0a0;
+    transition: color 0.3s;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #fff;
+    /* Bright white on hover */
+    text-decoration: none;
+}
+
+footer .border-secondary {
+    border-color: #333 !important;
+    /* Darker border for separation */
+}
+
+/* Feature Icons */
+.feature-icon {
+    font-size: 1.5rem;
+    /* Smaller icons */
+    color: #000;
+    /* Keep icons black on white sections */
+    margin-bottom: 1.5rem;
+    font-weight: 100;
+}
